@@ -1,1 +1,1 @@
-# nexora-releases
+# Nexora Desktop Releases
