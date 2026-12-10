@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Veyntic">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="8" x2="118" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17223D"/>
+      <stop offset="48%" stop-color="#0B1121"/>
+      <stop offset="100%" stop-color="#050812"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="92" cy="28" r="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0B1121" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="34" cy="102" r="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1121" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="16" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A5F3FC" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="leftWing" x1="28" y1="36" x2="66" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="rightWing" x1="60" y1="100" x2="98" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="52%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#F0FDFF"/>
+    </linearGradient>
+    <linearGradient id="capsule" x1="50" y1="30" x2="78" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#glowCyan)"/>
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#glowViolet)"/>
+  <rect x="9" y="9" width="110" height="110" rx="29" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <!-- 內層微光光學軌道 -->
+  <ellipse cx="64" cy="66" rx="38" ry="38" fill="none" stroke="#38BDF8" stroke-opacity="0.12" stroke-width="1.2"/>
+  <!-- 左側向量光翼（紫藍電光，精準匯聚至中軸尖點） -->
+  <polygon points="28,40 46,40 71,89 64,102" fill="url(#leftWing)"/>
+  <!-- 右側稜鏡光翼（冰青高光，立體交疊共構完美單尖點） -->
+  <polygon points="82,40 100,40 64,102 55,86.5" fill="url(#rightWing)"/>
+  <!-- 頂部懸浮動態島光學膠囊 -->
+  <rect x="49" y="25" width="30" height="9" rx="4.5" fill="#22D3EE" fill-opacity="0.28"/>
+  <rect x="52" y="27" width="24" height="5" rx="2.5" fill="url(#capsule)"/>
+</svg>

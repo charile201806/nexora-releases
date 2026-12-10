@@ -1,113 +1,92 @@
-# Nexora Desktop v1.0.1
+<p align="center">
+  <img src="assets/veyntic-icon.svg" alt="Veyntic Desktop Logo" width="96" height="96" />
+</p>
 
-[English](README.md) | [繁體中文](README.zh-TW.md)
+<h1 align="center">Veyntic Desktop v1.0.5</h1>
 
-**Nexora Desktop** 是專為 **Windows 11 x64** 打造的原生輕量桌面效率工作台。以無外部肥大框架的原生 WPF 技術打造，結合 Windows 11 Acrylic 毛玻璃、1px 微光邊框、9 款多主題配色與免重啟多語系切換，將「動態島」、「離線語音即時字幕與翻譯」、「本地 Ollama AI 對話與巨集工作流」、「智慧剪貼簿管理」與「系統自我修復工具組」整合於低記憶體佔用的常駐體驗之中。
+<p align="center">
+  <a href="README.md">English</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="RELEASE_NOTES.md">發佈說明</a>
+</p>
+
+**Veyntic Desktop**（原 *Nexora Desktop*）是專為 **Windows 11 x64 與 macOS（Apple Silicon）** 打造的原生輕量桌面效率中樞。Windows 採純原生 WPF、macOS 採原生 SwiftUI / AppKit 開發（零肥大第三方框架），結合毛玻璃視覺、1px 微光邊框、9 套主題色票與免重啟五語系即時切換，將**動態島**、**跨裝置極速快傳（LAN Drop）**、**離線語音即時字幕與翻譯**、**本地 Ollama AI 對話與巨集工作流**、**智慧剪貼簿**與**系統自我修復工具組**整合於超低記憶體佔用的常駐體驗之中。
 
 ---
 
 ## 安裝方式
 
-> **系統環境**：Windows 11 x64（版本 Build 22000 以上），直接使用系統內建 `.NET Framework 4.8`，無需額外安裝執行環境。
+前往 [GitHub Releases 最新版本頁面](https://github.com/charile201806/nexora-releases/releases/latest) 下載：
 
-前往 [GitHub Releases 最新版本頁面](https://github.com/charile201806/nexora-releases/releases/latest) 下載，提供兩種安裝方式：
+### Windows 11 x64
+> 直接使用系統內建 `.NET Framework 4.8`（Windows 11 Build 22000 以上），無需額外安裝執行環境。
 
-### 方式一：Windows 安裝程式（推薦多數使用者）
-1. 下載 [**Nexora-Setup.exe**](https://github.com/charile201806/nexora-releases/releases/latest/download/Nexora-Setup.exe)。
-2. 雙擊 `Nexora-Setup.exe` 啟動安裝精靈（免系統管理員權限，預設安裝至 `%LOCALAPPDATA%\Programs\Nexora Desktop`）。
-   - *若出現 Windows SmartScreen 藍色提示*：請點擊 **「其他資訊」→「仍要執行」**（詳見下方 [Windows SmartScreen 提示說明](#windows-smartscreen-提示說明)）。
-3. 依畫面指示完成安裝並建立開始功能表／桌面捷徑。
-4. 啟動 **Nexora Desktop** 後，動態島將自動展開 3 步驟新手引導精靈，帶您快速確認快捷鍵、AI 引擎與隱私保護設定。
+- **方式一：Windows 安裝程式（推薦）**
+  1. 下載 [**Nexora-Setup.exe**](https://github.com/charile201806/nexora-releases/releases/latest/download/Nexora-Setup.exe)（為維持舊版平滑升級相容保留原下載檔名）。
+  2. 雙擊啟動 **Veyntic Desktop** 安裝精靈（免系統管理員權限，升級會自動替換舊捷徑為 **Veyntic Desktop**）。
+     - *若出現 Windows SmartScreen 藍色提示*：請點擊 **「其他資訊」→「仍要執行」**（詳見下方說明）。
+  3. 啟動後跟隨動態島 3 步驟新手引導即可上手。
+- **方式二：免安裝版（解壓即用）**
+  1. 下載 **`NexoraDesktop-v1.0.5.zip`** 並完整解壓至非系統保護資料夾（例如 `D:\Tools\Veyntic\`）。
+  2. 確認 `Nexora.exe` 與 `Nexora.exe.config` 位於同一資料夾，雙擊 `Nexora.exe` 即可啟動 **Veyntic Desktop**。
 
-### 方式二：免安裝版（解壓即用）
-1. 前往 [GitHub Releases](https://github.com/charile201806/nexora-releases/releases/latest) 下載 **`NexoraDesktop-v1.0.1.zip`**。
-2. 將壓縮檔**完整解壓縮**至本機非系統保護資料夾（例如 `D:\Tools\Nexora\`；請勿直接從 ZIP 預覽視窗啟動，也避免放在 `C:\Program Files\`）。
-3. 請確認資料夾內同時保留 `Nexora.exe` 與 `Nexora.exe.config`。
-4. 雙擊 **`Nexora.exe`** 即可立即執行。
+### macOS（Apple Silicon M1 / M2 / M3 / M4，macOS 13 以上）
+1. 下載 [**Nexora-macOS-arm64.dmg**](https://github.com/charile201806/nexora-releases/releases/latest/download/Nexora-macOS-arm64.dmg)。
+2. 打開映像檔（**Veyntic for Mac**），將 **`Veyntic.app`** 拖曳至「應用程式（Applications）」資料夾。
+3. 開啟 **Veyntic** 並依指示授予區域網路／音訊／輔助使用權限（採用固定程式碼簽章憑證，往後原地更新將永久保留授權、免重複勾選）。
 
 ### 選配：本地 AI（Ollama）、離線語音字幕與瀏覽器擴充功能
-為維持下載檔輕量（約 830 KB），大型 AI 與語音模型不包含在主程式壓縮包內，並統一存放於 `%LOCALAPPDATA%\Nexora\Models\`：
-- **本地 Ollama AI**：請先安裝 [Ollama](https://ollama.com/)（預設位址 `http://127.0.0.1:11434`），再開啟 Nexora 的 **「偏好設定 → 環境健檢與模型管理」**（或 **「AI 工作台」**）一鍵檢測或下載建議模型；亦可在 AI 工作台填入自有 Gemini／OpenAI API 金鑰（以 Windows DPAPI 加密儲存於本機）。
-- **離線即時語音字幕**：開啟 **「即時字幕」**（或 **「環境健檢精靈」**），點擊 **「一鍵安裝極速高準確率引擎」** 即可自動下載 SenseVoiceSmall／Sherpa-ONNX 或 Whisper 元件。
-- **YouTube／Spotify 同步雙語字幕（Chrome / Edge）**：於 **「即時字幕 → 開啟擴充功能資料夾」**，在瀏覽器開啟 `chrome://extensions` 或 `edge://extensions`，啟用「開發人員模式」後點擊「載入未封裝項目」選擇該資料夾即可。
+為保持主程式下載輕量，大型 AI 與語音模型獨立存放於 `%LOCALAPPDATA%\Nexora\Models\`（Windows）或 `~/Library/Application Support/Nexora/Models/`（macOS），從舊版 Nexora 升級完全免重抓模型：
+- **本地 Ollama AI**：安裝 [Ollama](https://ollama.com/)（`http://127.0.0.1:11434`），再於 Veyntic 開啟 **「環境健檢與模型管理」** 或 **「AI 工作台」** 即可使用；亦支援自備 Gemini／OpenAI API 金鑰（Windows DPAPI / macOS 鑰匙圈本機加密）。
+- **離線即時語音字幕**：於 **「即時字幕」** 點擊一鍵安裝 SenseVoiceSmall／Sherpa-ONNX 或 `whisper.cpp`（macOS 內建 Metal GPU 加速）。
+- **YouTube／Spotify 同步雙語字幕（Chrome / Edge）**：於 **「即時字幕 → 開啟擴充功能資料夾」**，在瀏覽器擴充功能頁啟用「開發人員模式」後載入未封裝項目即可。
 
 ### 升級與解除安裝
-- **一鍵原地自動更新**：有新版發佈時，動態島將出現更新提示膠囊，點擊 **「立即升級重啟」** 即可自動完成約 830 KB 的 SHA-256 校驗與原地覆蓋更新，所有個人設定與已下載模型皆完整保留。
-- **手動升級**：先從右下角系統匣右鍵選取「結束 Nexora」，再執行新版 `Nexora-Setup.exe`（免安裝版直接覆蓋 `Nexora.exe` 與 `Nexora.exe.config` 即可）。
-- **解除安裝**：
-  - *安裝程式版*：至 **Windows 設定 → 應用程式 → 已安裝的應用程式 → Nexora Desktop → 解除安裝**。
-  - *免安裝版*：從系統匣結束 Nexora 後直接刪除解壓資料夾即可（若要一併清除設定與已下載模型，可再刪除 `%LOCALAPPDATA%\Nexora\`）。
+- **一鍵原地自動更新**：點擊動態島綠色更新徽章或「檢查更新」，即可進行 SHA-256 校驗之輕量原地升級，所有個人設定、模型與權限完整保留。
+- **解除安裝**：Windows 至 **設定 → 應用程式 → Veyntic Desktop → 解除安裝**；macOS 結束 Veyntic 後將 `/Applications/Veyntic.app` 移至垃圾桶即可。
 
 ---
 
-## 核心功能
+## 核心功能亮點
 
-### 1. 動態島（Dynamic Island）
-- **流體懸停與自訂動畫**：游標移至螢幕頂端收合態膠囊即可自動展開（支援全螢幕防干擾鎖定），並可於偏好設定自由調整收合動畫時間（`0～600 ms`，支援 `0 ms` 瞬間收合）。
-- **快捷手勢與媒體控制**：滾輪即時微調系統音量、中鍵切換媒體播放／暫停、即時顯示 WASAPI 音頻波形與應用程式獨立混音器。
-- **頂端檔案拖放動作區**：將檔案或圖片拖曳至螢幕頂端，即可一鍵執行離線 OCR 文字辨識、無損 WebP 轉換、多圖合併 PDF 或交由本地 AI 摘要。
-- **高頻效率工具箱**：內建螢幕框選釘圖（`Alt + Shift + P`）、螢幕取色與像素標尺、區域快速錄影（GIF / MP4）、專注番茄鐘微膠囊、暫存區、快速便條、待辦清單、文字範本庫與跨重啟狀態持久化。
+### 1. 跨裝置極速快傳（LAN Drop，Windows ↔ macOS 互通）
+- **四通道自動探索 + TCP 雙向探測**：啟動即於背景常駐，透過所有作用中 IPv4 介面定向子網廣播、有限廣播、區域網路多播（`239.255.45.87`）與 `discover` 單播即時回覆毫秒級發現裝置；遇到會封鎖廣播的公司／學校 Wi-Fi，也可輸入 `IP`（或 `IP:Port`）點「探測加入」透過 TCP 雙向握手直連。
+- **不只傳單一檔案**：支援**多檔案批次傳送**、**整個資料夾自動壓縮傳送與安全解壓還原**、**免配對快速傳送文字／網址／目前剪貼簿（截圖圖片、文字、檔案）**、拖曳檔案至裝置卡片即傳，並附「最近收到項目」一鍵複製／開啟。
+- **跨裝置加密剪貼簿同步與防火牆助手**：支援持久化裝置配對 ID、AES-256-CBC 加密文字／5 MB 內圖片自動同步，Windows 端內建一鍵「放行防火牆」按鈕。
 
-### 2. 離線語音即時字幕與翻譯（whisper.cpp / SenseVoice）
-- **本機離線辨識**：支援擷取系統播放音訊或麥克風輸入，搭配本機 `whisper.cpp` 或 Sherpa-ONNX（SenseVoiceSmall）引擎，提供中、英、日、韓文即時語音辨識，不將語音上傳雲端。
-- **即時雙語翻譯與匯出**：支援原文與雙語同步顯示、一鍵匯出逐字稿（`.md` / `.txt`）與本地 Ollama AI 重點摘要。
-- **串流影音雙語字幕橋接**：內建 Chrome / Edge 瀏覽器擴充功能，於 YouTube、YouTube Music 與 Spotify 網頁版同步顯示雙語字幕與時間軸歌詞至動態島。
+### 2. 動態島中樞（Dynamic Island，Windows 11 & macOS）
+- **流體懸停與選檔防收合**：游標移至頂端膠囊平滑展開（全螢幕遊戲自動隱身防干擾），可自訂收合時間（`0～600 ms`），並在開啟選檔／選資料夾對話框與傳檔期間全程鎖定動態島絕不誤關。
+- **全能效率工具箱**：滾輪調音量、中鍵切歌、即時音頻波形、頂端檔案拖放區（離線 OCR、無損 WebP、多圖合併 PDF）、螢幕框選釘圖（`Alt + Shift + P`）、取色器與像素標尺、快速區域錄影（GIF / MP4）、專注番茄鐘、多螢幕視窗快照與跨重啟狀態持久化。
 
-### 3. 本地 Ollama AI 對話與串聯工作流（AI Macro Pipeline）
-- **優先本機隱私運算**：原生整合本地 [Ollama](https://ollama.com/) 服務（同時相容 OpenAI 與 Gemini API），支援串流回覆、多輪上下文記憶與閒置自動釋放 VRAM 守護。
-- **AI 一鍵串聯工作流（巨集）**：內建「長文摘要＋存入便條」、「英翻中＋提取關鍵術語」、「程式碼除錯＋輸出修正版」等多步驟管線，並支援自訂工作流，結果可自動寫入動態島便條或剪貼簿。
-- **本地知識庫問答（Local RAG）**：將本機 `.txt` / `.md` / `.pdf` 文件建立離線索引，直接針對個人筆記與資料進行語意檢索與問答。
+### 3. 離線語音即時字幕與雙語翻譯（whisper.cpp / SenseVoice）
+- 擷取系統播放音訊或麥克風於本機離線辨識中、英、日、韓文，不將語音上傳雲端；支援即時雙語翻譯、逐字稿匯出（`.md` / `.txt`）、本地 AI 重點摘要，以及 YouTube / Spotify 同步雙語字幕與時間軸歌詞。
 
-### 4. 智慧剪貼簿管理與檔案暫存區
-- **30 筆歷史搜尋與分類**：支援即時關鍵字檢索、「全部／文字／圖片／色碼／檔案」快速篩選與「★ 釘選置頂」防淘汰。
-- **敏感密鑰自動防護**：自動偵測常見 API 金鑰與憑證（`sk-`、`AIza`、`ghp_`、`AKIA` 等），於歷史紀錄中自動遮罩顯示，並提供「60 秒後自動清除系統與歷史剪貼簿」安全開關。
-- **區網加密剪貼簿同步與快傳**：內建 LAN Drop 區域網路極速傳檔與 AES-256 加密跨裝置剪貼簿同步。
+### 4. 本地 Ollama AI 對話、Local RAG 與串聯工作流
+- 原生整合本機 [Ollama](https://ollama.com/) 與選配 OpenAI／Gemini，支援串流對話、本地文件知識庫問答（Local RAG）、閒置自動釋放 VRAM（`VramGuard`）與一鍵多步驟 AI 巨集管線。
 
-### 5. 系統自我修復與緊急工具組（System Self-Healing）
-- **強制結束無回應視窗**：快速偵測並安全終止卡死程式，內建 Windows 核心程序白名單防誤殺。
-- **解除檔案佔用鎖定**：透過 Windows Restart Manager（`rstrtmgr.dll`）即時查出並解除鎖定特定檔案或資料夾的程序。
-- **定時關機／睡眠排程**：設定倒數排程並於動態島以微膠囊即時顯示剩餘時間，隨時點擊即可取消。
-- **環境健檢與一鍵匿名診斷**：檢查本機 AI、語音模型與系統狀態，匯出診斷報告時自動遮罩 API Key、使用者名稱與本機路徑。
+### 5. 智慧剪貼簿管理與系統自我修復
+- **30 筆剪貼簿歷史**：即時搜尋、五分類篩選、★ 釘選置頂、自動偵測並遮罩 API Key／私鑰與 60 秒自動清除保護。
+- **系統自我修復**：安全強制結束無回應程式（內建核心程序白名單）、解除檔案／資料夾佔用鎖定、定時關機／睡眠倒數微膠囊與一鍵匿名診斷報告匯出。
 
 ---
 
 ## 預設快捷鍵與多語系切換
 
-- **即時切換介面語言（免重啟）**：前往 **「偏好設定 → 外觀與語言」**，即可切換「跟隨系統」、「繁體中文（台灣）」、「English」、「简体中文」、「日本語」與「한국어」。
-- **`Ctrl + Alt + N`**：快速展開／收合動態島。
-- **`Ctrl + Alt + K`**：開啟全域指令搜尋（Command Palette）。
-- **`Ctrl + Alt + Space`**：開啟控制中心。
-- **`Alt + Shift + P`**：啟動螢幕框選釘圖（置頂懸浮）。
-- **`Alt + S`**：啟動框選截圖離線 OCR 解析。
-- **`Ctrl + Alt + Shift + F10`**：暫停／恢復桌面覆蓋層。
-
----
-
-## 系統需求
-
-| 項目 | 最低／建議需求 |
-| :--- | :--- |
-| **作業系統** | Windows 11 x64（64 位元，版本 Build 22000 以上） |
-| **執行環境** | .NET Framework 4.8（Windows 11 內建，無需額外安裝） |
-| **記憶體（RAM）** | 最低 8 GB（若同時啟用本地 Ollama 大型語言模型，建議 16 GB 以上） |
-| **硬碟空間** | 主程式約 2 MB；若下載離線語音模型與本地 AI 模型，建議預留 2～10 GB 可用空間 |
-| **選配相依元件** | 本地 AI 對話與翻譯需安裝 [Ollama](https://ollama.com/)；離線語音模型可透過內建環境健檢精靈一鍵下載 |
+- **即時免重啟五語系切換**：前往 **「偏好設定 → 外觀與語言」** 自由切換「自動」、「繁體中文」、「English」、「简体中文」、「日本語」與「한국어」。
+- **展開／收合動態島**：`Ctrl + Alt + N`（Win）／`⌥ + ⌘ + N`（macOS）
+- **全域指令搜尋**：`Ctrl + Alt + K`（Win）／`⌥ + ⌘ + K`（macOS）
+- **控制中心**：`Ctrl + Alt + Space`（Win）／`⌥ + ⌘ + 空白鍵`（macOS）
+- **螢幕釘圖／離線 OCR（Windows）**：`Alt + Shift + P` ／ `Alt + S`
+- **暫停／恢復覆蓋層**：`Ctrl + Alt + Shift + F10`（Win）／`⌥ + ⌘ + ⇧ + F10`（macOS）
 
 ---
 
 ## Windows SmartScreen 提示說明
 
-由於 **Nexora Desktop** 目前為個人開發之免費公開版本，尚未購買商業 EV 程式碼簽章憑證，首次執行 `Nexora-Setup.exe` 或 `Nexora.exe` 時，Windows 可能會顯示**「Windows 已保護您的電腦」**：
-
-1. 建議先比對 GitHub Release 頁面公布的檔案 `SHA-256` 雜湊值（PowerShell 指令：`Get-FileHash .\NexoraDesktop-v1.0.1.zip -Algorithm SHA256`）。
-2. 確認來源無誤後，點擊提示視窗中的 **「其他資訊」** → **「仍要執行」** 即可正常啟動。
+由於 **Veyntic Desktop** 為獨立開發之免費公開版本，尚未購買商業 EV 程式碼簽章憑證，首次執行可能出現「Windows 已保護您的電腦」提示：
+1. 建議先於 [GitHub Release 頁面](https://github.com/charile201806/nexora-releases/releases/latest) 比對檔案 `SHA-256` 雜湊值。
+2. 確認無誤後，點擊 **「其他資訊」→「仍要執行」** 即可正常啟動。
 
 ---
 
-## 問題回報與建議（Issues）
+## 問題回報與建議
 
-若在使用過程中遇到任何錯誤、翻譯建議或功能許願，歡迎前往專案的 [GitHub Issues](https://github.com/charile201806/nexora-releases/issues) 提交回報。為協助快速定位問題，建議附上以下資訊：
-
-1. **問題現象與重現步驟**（若涉及畫面異常，歡迎附上截圖）。
-2. **系統環境**：Windows 11 版本編號、是否使用多螢幕或高 DPI 縮放。
-3. **匿名診斷報告**：開啟 Nexora 控制中心 →「環境健檢與模型管理」→ 點擊**「匯出診斷報告」**。此功能會自動遮罩 API Key、本機使用者路徑與電腦名稱，確認內容無個人敏感資訊後再貼上至 Issue 即可。
+歡迎前往 [GitHub Issues](https://github.com/charile201806/nexora-releases/issues) 回報問題或提出建議，並附上重現步驟、系統版本與匿名診斷報告（會自動遮罩 API Key 與個人路徑）。

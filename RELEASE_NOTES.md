@@ -1,45 +1,44 @@
-# Nexora Desktop v1.0.1 Release Notes
+# Veyntic Desktop v1.0.5 Release Notes
 
-## What's New in v1.0.1 (English)
+> **Formerly Nexora Desktop** — now officially rebranded to **Veyntic** (*Vector × Kinetic × Optic*) with a brand-new kinetic prism "V" icon and seamless zero-loss upgrades for all existing Windows & macOS users.
 
-- **100% Complete English UI Localization**: Audited and localized all remaining hardcoded Traditional Chinese strings across 26 UI modules — including the Dynamic Island, Preferences, Clipboard History & File Shelf, AI Studio & Macro Pipelines, Live Captions, System Self-Healing, SmartPower, macOS Desktop Style, Command Palette, LAN Drop, Window Layouts, Dropzone, Environment Check Wizard, tooltips, context menus, dialogs, and error/status messages.
-- **Dynamic Runtime Pattern Translation**: Added a dedicated English localization engine (`LocalizationEn.cs`) with 450+ extended UI phrases and 100+ dynamic pattern rules (versions, percentages, countdowns, file/window counts, pixel dimensions, latency alerts, and multi-line prompts) so switching to **English** leaves zero leftover Chinese characters.
-- **Seamless Live Language Switching (No Restart Needed)**: Enhanced `OnLanguageChanged` so switching languages immediately refreshes the Control Hub, Preferences, Live Captions page, collapsed & expanded Dynamic Island, Status Bar, macOS Menu Bar & Dock (including English date formatting), System Tray menu, and Command Palette search.
-- **Bilingual GitHub Documentation**: Restructured the root `README.md` into an English-first guide for international users with a top language switcher (`[English](README.md) | [繁體中文](README.zh-TW.md)`), paired with full Traditional Chinese `README.zh-TW.md` and bilingual `RELEASE_NOTES.md`.
+## What's New (v1.0.2 – v1.0.5 · English)
 
-### Release Files
-| File | Description |
-| :--- | :--- |
-| `NexoraDesktop-v1.0.1.zip` | **Portable release** — extract `Nexora.exe` + `Nexora.exe.config` to any non-protected folder and run directly |
-| `Nexora-Setup.exe` | **Windows 11 x64 installer** — guided installation, shortcuts, and component checks |
-| `Nexora-v1.0.1-light-update.zip` | Lightweight in-place auto-update package for existing users |
-| `update.json` | Auto-update manifest with SHA-256 verification checksum |
+- **Official Rebrand to Veyntic & New Kinetic Prism "V" Icon (`v1.0.4`–`v1.0.5`)**:
+  - Rebranded Windows & macOS UI, Dynamic Island, Hub, installer, shortcuts (`Veyntic Desktop.lnk` / `Veyntic.app`), macOS DMG volume (`Veyntic for Mac`), system permission prompts, and all 5 localizations to **Veyntic**.
+  - Replaced all app icons with a 1024px supersampled kinetic prism **"V"** + floating Dynamic Island optical capsule (16–256px Windows ICO/PNG + 1024×1024 macOS Retina `AppIcon.icns`).
+  - **Zero-Loss Smooth Migration**: Preserves existing user preferences, downloaded AI/speech models, macOS TCC permissions (stable code signing), cross-device LAN Drop protocol compatibility, and in-place auto-update links.
+- **Cross-Device LAN Drop Overhaul & Multi-Type Transfer (`v1.0.2`)**:
+  - Fixed LAN device discovery on Wi-Fi / multi-NIC networks: background auto-start on launch, directed subnet broadcast per active IPv4 interface + limited broadcast + LAN Multicast (`239.255.45.87`) + instant unicast `discover` reply, **TCP Probe** (`IP` / `IP:Port`) for broadcast-restricted networks, persistent device pairing IDs, one-click Windows Firewall rule setup, and macOS `NSLocalNetworkUsageDescription`.
+  - Expanded beyond single files: **multi-file batch transfer**, **entire folder auto-zip & Zip-Slip-safe unzip**, **instant text / URL / clipboard image & file sharing** (no pairing needed), drag-and-drop onto peer cards, and **Recent Received** quick-copy/open history.
+- **Dynamic Island Picker Lock & macOS Local Directory Access (`v1.0.3`)**:
+  - Fixed Dynamic Island auto-collapsing and dismissing file/folder pickers when the cursor leaves the Island on both Windows and macOS; the Island stays locked open during selection and active transfers.
+  - Fixed macOS `NSOpenPanel` defaulting to iCloud / being hidden behind the Island panel by declaring Desktop, Documents, Downloads, and Removable Volumes access descriptions, defaulting to the local home folder, and raising picker window focus properly.
 
-### Portable Usage & Important Notes
-- **Portable Mode**: Extract `NexoraDesktop-v1.0.1.zip` completely (do not launch directly inside the ZIP preview) and keep `Nexora.exe` and `Nexora.exe.config` in the same folder. Settings and downloaded models are stored safely in `%LOCALAPPDATA%\Nexora\`, preserved across updates.
-- **Windows SmartScreen**: As an unsigned indie release, Windows may show *"Windows protected your PC"* on first run. Verify the SHA-256 checksum from the release page, then click **More info → Run anyway**.
-- **Local Ollama AI & Offline Speech Models**: To keep the download lightweight (~800 KB), AI/speech models are not bundled inside the ZIP. Install [Ollama](https://ollama.com/) (`http://127.0.0.1:11434`) for offline AI, or use the built-in **Environment Check Wizard** to download offline ASR/LLM models in one click.
+### Release Files (`v1.0.5`)
+| Platform | File | Description |
+| :--- | :--- | :--- |
+| Windows 11 x64 | `Nexora-Setup.exe` | Guided Windows installer for **Veyntic Desktop** (auto-replaces legacy shortcuts) |
+| Windows 11 x64 | `NexoraDesktop-v1.0.5.zip` | Portable release — extract and run `Nexora.exe` |
+| Windows 11 x64 | `Nexora-v1.0.5-light-update.zip` + `update.json` | Lightweight SHA-256 verified in-place auto-update package |
+| macOS Apple Silicon | `Nexora-macOS-arm64.dmg` | Drag-and-drop DMG (**Veyntic for Mac**) containing signed **`Veyntic.app`** |
+| macOS Apple Silicon | `Nexora-v1.0.5-macos-arm64-update.zip` + `update-macos.json` | Native SHA-256 verified in-place auto-update package |
 
 ---
 
-# Nexora Desktop v1.0.1 更新說明（繁體中文）
+# Veyntic Desktop v1.0.5 更新說明（繁體中文）
 
-## v1.0.1 更新亮點
+> 原 **Nexora Desktop** 正式更名為全新零撞名原創科技品牌 **Veyntic**（*Vector × Kinetic × Optic*），同步換裝全新極光稜鏡「V」品牌圖標，並完整保留舊版使用者之設定、模型與 macOS 權限無痛升級。
 
-- **全面補齊 100% 英文介面在地化**：全域掃描並修補 26 個 UI 模組中所有殘留的硬編碼中文字串，完整涵蓋動態島、偏好設定、剪貼簿與檔案暫存區、AI 工作台與串聯工作流、即時語音字幕、系統自我修復、智慧省電、macOS 桌面風格、指令搜尋、LAN Drop、視窗佈局快照、檔案拖放動作區、環境健檢精靈、Tooltips、右鍵選單、對話框與所有狀態／錯誤提示。
-- **擴充美式英文詞庫與動態句型翻譯引擎**：新增 `LocalizationEn.cs`（收錄 450+ 條擴充詞條與 100+ 組動態句型規則，支援版本號、百分比、倒數時間、視窗／檔案計數、像素尺寸、網路延遲與多行提示），切換為 **English** 後介面與動態清單 100% 呈現道地美式英文，不殘留任何中文。
-- **免重啟即時切換體驗升級**：強化即時語系切換流程，於設定切換語言後免重啟即同步刷新控制中心、偏好設定、即時字幕頁、收合／展開動態島、頂部狀態欄、macOS 選單列（含英文日期格式）與 Dock、系統匣選單以及支援英文關鍵字檢索的指令搜尋。
-- **英繁雙語公開文件**：重構根目錄 `README.md` 為英文為主、頂部附 `[English](README.md) | [繁體中文](README.zh-TW.md)` 切換導覽列，並完整保留台灣正體中文版 `README.zh-TW.md` 與英繁雙語 `RELEASE_NOTES.md`。
+## 更新亮點（v1.0.2 – v1.0.5）
 
-### 本版發佈檔案
-| 檔案名稱 | 用途說明 |
-| :--- | :--- |
-| `NexoraDesktop-v1.0.1.zip` | **免安裝公開發佈版**（僅含 `Nexora.exe` 與 `Nexora.exe.config`，解壓即可執行） |
-| `Nexora-Setup.exe` | **Windows 11 x64 安裝程式**（圖形化安裝精靈與捷徑建立） |
-| `Nexora-v1.0.1-light-update.zip` | 供動態島「檢查更新」自動下載的輕量原地更新包 |
-| `update.json` | 自動更新清單與 SHA-256 校驗碼 |
-
-### 免安裝說明與注意事項
-- **免安裝使用**：請將 `NexoraDesktop-v1.0.1.zip` 完整解壓至本機非系統保護資料夾，並保持 `Nexora.exe` 與 `Nexora.exe.config` 在同一目錄；個人資料與模型統一存放於 `%LOCALAPPDATA%\Nexora\`，原地升級不遺失。
-- **Windows SmartScreen 提示**：因個人開發版本尚未購買商業 EV 簽章憑證，首次執行可能出現「Windows 已保護您的電腦」提示，請比對官方發佈頁 SHA-256 雜湊值後，點擊 **「其他資訊 → 仍要執行」**。
-- **本地 Ollama 與離線語音模型**：壓縮包不含數百 MB～GB 的大型模型以保持輕量；如需本地離線 AI 請先安裝 [Ollama](https://ollama.com/)（預設 `http://127.0.0.1:11434`），或透過內建「環境健檢精靈」一鍵補齊離線語音與 AI 模型。
+- **正式更名為「Veyntic」並換裝全新極光稜鏡「V」圖標（`v1.0.4`–`v1.0.5`）**：
+  - Windows 與 macOS 雙端介面、動態島、工作台、安裝程式、捷徑（`Veyntic Desktop`）、macOS 套件（`Veyntic.app` / `Veyntic for Mac` DMG）、系統權限說明與五語系詞庫全面更名為 **Veyntic**。
+  - 全新 1024px 超採樣渲染之**向量稜鏡「V」＋ 頂部懸浮動態島光學膠囊**圖標，涵蓋 Windows 全解析度 16–256px 圖標與 macOS 1024×1024 Retina `AppIcon.icns`。
+  - **平滑無痛升級**：既有偏好設定、已下載之 AI／語音模型、macOS 固定簽章權限、跨裝置快傳互通協定與自動更新來源皆 100% 保留。
+- **跨裝置快傳（LAN Drop）徹底修復與多類型傳輸升級（`v1.0.2`）**：
+  - 徹底解決同 Wi-Fi 找不到裝置問題：啟動即背景常駐探索、升級四通道探索（各作用中網卡定向子網廣播＋有限廣播＋`239.255.45.87` 多播＋`discover` 單播即時回覆）與 **TCP 雙向「探測加入」**、持久化配對裝置 ID、Windows 一鍵「放行防火牆」與 macOS 區域網路權限宣告。
+  - 不只傳單一檔案：新增**多檔批次傳送**、**整個資料夾自動打包與安全解壓還原**、**免配對快速傳送文字／網址／目前剪貼簿（截圖、圖片、文字或檔案）**、拖曳至裝置卡片即傳與「最近收到項目」快捷複製／開啟。
+- **雙端動態島選檔防收合 & macOS 本機目錄存取修正（`v1.0.3`）**：
+  - 修復 Windows 與 macOS 開啟選檔／選資料夾視窗時，滑鼠移出動態島導致動態島收合並連帶關閉選檔窗的問題；選檔與傳檔期間全程鎖定動態島保持展開。
+  - 修復 macOS 選檔窗預設跳入 iCloud 或被動態島遮擋的問題：補齊桌面／文件／下載／外接磁碟權限宣告、預設開啟本機家目錄並置頂顯示選檔視窗。
